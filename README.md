@@ -101,11 +101,9 @@ The workspace is the only folder the server can touch. Besides the data tools (`
 - [Tracking audit design](https://github.com/saratihq/trackcheck/blob/main/ts/docs/tracking-audit.md): how calls are found and compared.
 - [Tracking plans](https://github.com/saratihq/trackcheck/blob/main/ts/docs/tracking-plan.md): the YAML plan format and the vendor exports it reads.
 
-## Python 0.1.x (legacy)
+## The Python package (0.1.x)
 
-The original Python server is on [PyPI as `engineer-your-data` 0.1.x](https://pypi.org/project/engineer-your-data/) and is no longer developed; its source is in `src/` and `tests/` at the repository root. TrackCheck's npm package replaces it: tools pass file references instead of whole datasets, so large files no longer fill the conversation. The [migration table](https://github.com/saratihq/trackcheck/blob/main/ts/README.md#migrating-from-the-python-package-01x) maps the old tools to the new ones.
-
-<!-- MCP name format: mcp-name: io.github.eghuzefa/engineer-your-data -->
+TrackCheck grew out of a Python MCP server, [`engineer-your-data` on PyPI](https://pypi.org/project/engineer-your-data/), which now lives in its own repository, [saratihq/engineer-your-data-mcp](https://github.com/saratihq/engineer-your-data-mcp). TrackCheck's data tools pass file references instead of whole datasets, so large files no longer fill the conversation; the [migration table](https://github.com/saratihq/trackcheck/blob/main/ts/README.md#migrating-from-the-python-package-01x) maps the old tools to the new ones.
 
 ## License
 

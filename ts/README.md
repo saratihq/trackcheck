@@ -491,7 +491,7 @@ What the numbers do not cover:
 
 ## Migrating from the Python package (0.1.x)
 
-The Python server passed whole datasets through tool arguments. This version passes references, so it handles large files without filling the context window. Tool mapping:
+The Python server ([saratihq/engineer-your-data-mcp](https://github.com/saratihq/engineer-your-data-mcp)) passed whole datasets through tool arguments. This version passes references, so it handles large files without filling the context window. Tool mapping:
 
 | 0.1.x (Python, `engineer-your-data` on PyPI) | `@sarati/trackcheck` (npm) |
 |---|---|
