@@ -59,6 +59,18 @@ describe("documentation", () => {
     expect(server.description.length).toBeLessThanOrEqual(100); // the registry's limit
   });
 
+  it("releases with the one command that publishes to npm and the MCP registry and moves the Action's tag", async () => {
+    // Done as separate steps, one gets skipped: AgentReady 0.1.4 reached npm while its registry entry kept 0.1.2.
+    const releasing = path.join(ROOT, "RELEASING.md");
+    expect(existsSync(path.join(TS, "scripts/release.sh"))).toBe(true);
+    expect(await readFile(releasing, "utf8")).toContain("sh ts/scripts/release.sh");
+    for (const doc of [releasing, ...DOCS]) {
+      for (const block of blocks(await readFile(doc, "utf8"), "bash")) {
+        expect(block, `${path.relative(ROOT, doc)}: a publish step of its own`).not.toMatch(/\b(npm|mcp-publisher) publish\b/);
+      }
+    }
+  });
+
   it("links to repository files by absolute URL, and only to files and headings that exist", async () => {
     const problems: string[] = [];
     for (const doc of DOCS) {
